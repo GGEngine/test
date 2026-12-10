@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Настя, 20к на Авито — это реально (но не с ВБ)</title>
+<style>
+  :root{
+    --bg:#0c0d18;
+    --card:#161829;
+    --accent:#ff4fa3;
+    --accent2:#7c5cff;
+    --text:#f2f2ff;
+    --muted:#a9a9c9;
+    --ok:#35d07f;
+    --bad:#ff5c5c;
+    --warn:#ffb648;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1100px 600px at 15% -10%,#2a1b4d 0%,var(--bg) 55%);
+    color:var(--text);
+    line-height:1.65;
+    min-height:100vh;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
+  header{text-align:center;padding:48px 16px 28px}
+  .badge{
+    display:inline-block;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px;
+    padding:6px 14px;border-radius:999px;text-transform:uppercase;margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(28px,5vw,46px);line-height:1.15;
+    background:linear-gradient(90deg,#fff,#ffb3d9 60%,#b9a6ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:14px;
+  }
+  header p{color:var(--muted);max-width:680px;margin:0 auto;font-size:17px}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;padding:26px 24px;margin:18px 0;
+    backdrop-filter:blur(6px);
+  }
+  .card h2{font-size:22px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .card h2 .num{
+    display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:16px;flex:none;
+  }
+  .grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .mini{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px}
+  .mini h3{font-size:16px;margin-bottom:8px;color:#fff}
+  .mini p{color:var(--muted);font-size:14.5px}
+  ul{list-style:none;display:grid;gap:10px}
+  li{display:flex;gap:10px;align-items:flex-start;color:#e6e6ff}
+  li .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--accent)}
+  .yes li .dot{background:var(--ok)}
+  .no li .dot{background:var(--bad)}
+  .warn li .dot{background:var(--warn)}
+  .compare{width:100%;border-collapse:collapse;font-size:15px;overflow:hidden;border-radius:14px}
+  .compare th,.compare td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
+  .compare th{background:rgba(255,255,255,.05);font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .compare td:first-child{font-weight:600}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+  .tag.bad{background:rgba(255,92,92,.15);color:#ff8f8f;border:1px solid rgba(255,92,92,.35)}
+  .tag.ok{background:rgba(53,208,127,.13);color:#7ff0b0;border:1px solid rgba(53,208,127,.35)}
+  .tag.warn{background:rgba(255,182,72,.13);color:#ffd28a;border:1px solid rgba(255,182,72,.35)}
+  .callout{
+    border-left:4px solid var(--accent);background:rgba(255,79,163,.08);
+    padding:14px 18px;border-radius:0 14px 14px 0;color:#ffd6ea;font-size:15px;margin-top:14px;
+  }
+  .callout.ok{border-left-color:var(--ok);background:rgba(53,208,127,.07);color:#c9ffe2}
+  .callout.warn{border-left-color:var(--warn);background:rgba(255,182,72,.08);color:#ffe2b8}
+  .footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
+  .big-emoji{font-size:22px}
+  .highlight{color:#fff;font-weight:700}
+  .btn{
+    display:inline-block;margin-top:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:14px;
+    transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 8px 24px rgba(124,92,255,.35);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,79,163,.35)}
+  .price{font-size:13px;color:var(--muted);margin-top:8px}
+  .price b{color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge">Настя, читай внимательно</div>
+    <h1>20к на Авито — это реально.<br>А 20к с ВБ — это диагноз.</h1>
+    <p>Ты хотела «новый ноутбук за 20 тысяч с Wildberries». Мы оба знаем, чем это заканчивается: Celeron, 4 ГБ ОЗУ, eMMC и слёзы через месяц. Зато на Авито за те же деньги можно взять <span class="highlight">нормальную б/у машину</span>, которая будет работать. Вот как.</p>
+    <a class="btn" href="#variants">Смотреть варианты ↓</a>
+  </header>
+
+  <section class="card">
+    <h2><span class="num">!</span> Сначала — правда в глаза</h2>
+    <p>Ноутбук за 20к с ВБ — это <span class="highlight">Celeron / N-series, 4–8 ГБ ОЗУ (часто «виртуальные»), eMMC вместо SSD, TN-экран 1366×768 и батарея на 2 часа</span>. В описании — «мощный игровой», «для учёбы и работы». В реальности — квест «успей вернуть по гарантии».</p>
+    <div class="callout">Твои 20к — это не бюджет на новый компьютер. Это бюджет на <b>хороший б/у</b>. И это нормально. Так делают все, кто не хочет платить за воздух.</div>
+  </section>
+
+  <section class="card" id="variants">
+    <h2><span class="num">1</span> Что реально взять на Авито за 20к</h2>
+    <div class="grid">
+      <div class="mini">
+        <h3>💼 Корпоративная лошадка</h3>
+        <p><b>Lenovo ThinkPad T460 / T470 / T480</b> или <b>HP EliteBook 840 G3/G5</b>. Core i5 6–8 поколения, 8 ГБ ОЗУ, SSD. Страшненько, тяжело, но живёт по 10 лет и переживает падение со стола. Клавиатура — лучшая в мире.</p>
+        <div class="price">Реально найти за <b>15–20к</b></div>
+      </div>
+      <div class="mini">
+        <h3>💻 Свежее, но проще</h3>
+        <p><b>Acer Aspire / ASUS / Lenovo IdeaPad</b> 2018–2020. Core i3/i5 8-го поколения или Ryzen 3/5. Например, старый <b>Acer Nitro 5</b> с i5-8250U и MX150. Если состояние норм и сразу воткнуть SSD — шустрее любого Celeron с ВБ.</p>
+        <div class="price">Реально найти за <b>16–20к</b></div>
+      </div>
+    </div>
+    <div class="callout ok">Главное правило: <b>SSD обязателен</b>. Если стоит HDD — либо торгуйся на 2к ниже, либо проходи мимо. Windows на HDD в 2026-м — это боль.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span> Что брать НЕЛЬЗЯ (даже если очень хочется)</h2>
+    <ul class="no">
+      <li><span class="dot"></span><div><b>Intel Celeron / Pentium</b> (N4020, N5030 и подобные). Это те же процессоры, что и в твоём ВБ-ноуте, только в другом корпусе. Будут тормозить даже в браузере.</div></li>
+      <li><span class="dot"></span><div><b>AMD A4/A6/A8/A10</b>. Даже если написано «4 ядра» — это древность, которая не тянет современный YouTube.</div></li>
+      <li><span class="dot"></span><div><b>Любой ноут с HDD</b> без желания ставить SSD. Система будет грузиться минуту.</div></li>
+      <li><span class="dot"></span><div><b>4 ГБ ОЗУ</b>. Chrome сожрёт их за 5 вкладок. Минимум 8 ГБ, лучше 16.</div></li>
+      <li><span class="dot"></span><div><b>«Игровой» без видеокарты</b>. Встроенная графика не делает ноутбук игровым.</div></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span> Сравнение: ВБ за 20к vs Авито за 20к</h2>
+    <table class="compare">
+      <tr><th>Параметр</th><th>Новый с ВБ за 20к</th><th>Б/у с Авито за 20к</th></tr>
+      <tr><td>Процессор</td><td><span class="tag bad">Celeron / N-series</span></td><td><span class="tag ok">Core i5 / Ryzen 5</span></td></tr>
+      <tr><td>ОЗУ</td><td><span class="tag bad">4–8 ГБ (часто «виртуальные»)</span></td><td><span class="tag ok">8–16 ГБ физических</span></td></tr>
+      <tr><td>Накопитель</td><td><span class="tag bad">eMMC / дешёвый SSD</span></td><td><span class="tag ok">SSD (проверь!)</span></td></tr>
+      <tr><td>Экран</td><td><span class="tag bad">TN 1366×768</span></td><td><span class="tag warn">IPS Full HD (если повезёт)</span></td></tr>
+      <tr><td>Срок жизни</td><td><span class="tag bad">1–2 года мучений</span></td><td><span class="tag ok">3–5 лет комфорта</span></td></tr>
+      <tr><td>Гарантия</td><td><span class="tag warn">Есть, но вернуть — квест</span></td><td><span class="tag bad">Нет, проверяй сам</span></td></tr>
+    </table>
+    <div class="callout">Да, на Авито нет гарантии. Но зато там есть <b>нормальное железо</b>. А гарантия на Celeron тебе не поможет — он и так работает на пределе своих возможностей.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span> Чек-лист для Авито (говори продавцу эти слова)</h2>
+    <ul class="yes">
+      <li><span class="dot"></span><div><b>«Какая точная модель процессора?»</b> Не «i5», а «i5-8250U» или «i5-6300U». Если продавец не знает — гугли модель ноута.</div></li>
+      <li><span class="dot"></span><div><b>«Сколько физической оперативки и есть ли свободный слот?»</b> 8 ГБ — хорошо, 16 — отлично.</div></li>
+      <li><span class="dot"></span><div><b>«SSD или HDD?»</b> Если HDD — либо торгуйся на 2к ниже, либо проходи мимо.</div></li>
+      <li><span class="dot"></span><div><b>«Сколько держит батарея?»</b> Честное «час-полтора» нормально для б/у. «До 12 часов» — врёт.</div></li>
+      <li><span class="dot"></span><div><b>«Можно проверить при встрече?»</b> Включи, открой YouTube 1080p, открой 5 вкладок. Если вентилятор воет как самолёт и всё виснет — не бери.</div></li>
+    </ul>
+    <div class="callout warn">Встречайся в людном месте, проверяй при продавце, не переводи предоплату. Это база.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span> Итог для Насти</h2>
+    <ul class="yes">
+      <li><span class="dot"></span><div><b>Забудь про «новый за 20к».</b> Такого не существует. Либо Celeron, либо ничего.</div></li>
+      <li><span class="dot"></span><div><b>Твой вариант — ThinkPad T480 с i5-8250U, 8 ГБ и SSD</b> или HP EliteBook 840 G5. Некрасиво, тяжело, без подсветки — но <b>работает</b>.</div></li>
+      <li><span class="dot"></span><div><b>Проверяй при встрече.</b> YouTube 1080p + 5 вкладок — минимальный тест.</div></li>
+      <li><span class="dot"></span><div><b>SSD — обязателен.</b> Без него ноутбук превращается в тыкву.</div></li>
+    </ul>
+    <div class="callout ok">20к — это не приговор. Это просто бюджет, который надо потратить с головой. И да, батарею на морозе не оставляй, а то опять будешь говорить, что «ноутбук плохой». <span class="big-emoji">💅</span></div>
+  </section>
+
+  <div class="footer">
+    Сделано с заботой о Насте и её 20 тысячах. © 2025 · Не является рекламой Wildberries (к сожалению) и не является рекламой Авито (к счастью).
+  </div>
+
+</div>
+</body>
+</html>
